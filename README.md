@@ -1,246 +1,88 @@
-# 🏁 커피런 (CoffeeRun) ☕
+# 커피런 (CoffeeRun) 2.0
 
-> **재미있는 커피내기 뽑기게임** - 1분만에 끝나는 공정한 커피 당첨자 선정!
+> **신개념 커피 내기 레이싱 게임** — 20초~60초 만에 끝나는 공정한 커피 당첨자 선정 레이싱!
 
-
-
-[![Website](https://img.shields.io/badge/🌐_Play_Now-coffeerun.kr-FF6B6B?style=for-the-badge&logo=web&logoColor=white)](https://coffeerun.kr)
-
-
-[![개발후기](https://img.shields.io/badge/개발후기-6개월%20여정-blue?style=for-the-badge)](https://drkim-dev.tistory.com/1)
-기획부터 배포까지 1인 개발 스토리 - https://drkim-dev.tistory.com/1
-
-<div align="center">
-
-![_64375158-829c-4e3e-ab93-680d05417e8d](https://github.com/user-attachments/assets/3f47cce2-ef53-4e1c-9d63-aafab408f1cd)
-
-
-![image](https://github.com/user-attachments/assets/63c1e94b-c59e-4ac7-ba90-2e991c47f64e)
-
-![image](https://github.com/user-attachments/assets/e07e307f-b5c0-4532-87e3-2f38efee6df5)
-
-![image](https://github.com/user-attachments/assets/810d87c3-a731-4679-92c3-926eb264e698)
-
-![image](https://github.com/user-attachments/assets/486bbc70-25e8-49ac-bd9c-10864679fea9)
-
-</div>
+[![Play Now](https://img.shields.io/badge/Play_Now-coffeerun.kr-1E7BFF?style=for-the-badge)](https://coffeerun.kr)
+[![개발후기](https://img.shields.io/badge/개발후기-블로그_보기-142557?style=for-the-badge)](https://drkim-dev.tistory.com/1)
 
 ---
 
-## 🎮 게임 소개
+## 커피런 2.0 주요 업데이트
 
-**커피런**은 회사나 친구들과 함께 즐기는 새로운 방식의 커피내기 게임입니다. 기존의 단순한 뽑기 방식을 벗어나, **1분간의 스릴 넘치는 레이싱**을 통해 공정하고 재미있게 커피 당첨자를 정할 수 있습니다.
+2025년 7월 첫 오픈 이후 많은 분들이 즐겨주신 커피런이 **2.0**으로 전면 리뉴얼되었습니다.
+기존의 **6가지 랜덤 스킬과 공정한 레이스 로직은 그대로 유지**하면서 디자인, 편의 기능, 렌더링 성능을 대폭 개선했습니다.
 
-### ✨ 핵심 특징
-
-<div align="center">
-
-| 🎯 **간단함** | ⚡ **재미** | 📱 **편리함** | 👥 **포용성** |
-|:---:|:---:|:---:|:---:|
-| 1분 만에 끝나는<br>빠른 게임 | 6가지 랜덤 스킬로<br>마지막까지 긴장감 | 모바일에서도<br>완벽한 플레이 | 2-8명까지<br>모든 규모 지원 |
-
-</div>
-
----
-
-## 🕹️ 게임 플레이
-
-<div align="center">
-
-### **3단계로 끝나는 간단한 게임!**
-
-</div>
-
-```
-1️⃣ 설정하기     →     2️⃣ 지켜보기     →     3️⃣ 결과확인
-인원 & 당첨등수 선택    1분간 자동 레이스    커피 당첨자 확정!
-   (30초)              (60초)            (10초)
-```
-
-### 🎯 당첨 방식 선택
-
-- **🥉 꼴찌**: 가장 기본적인 방식
-- **🥈 뒤에서 2등/3등**: 꼴찌를 면한 사람도 당첨 가능
-- **🎲 기타 (복수 선택)**: 1등, 3등, 5등 등 원하는 등수들을 여러 개 선택
+- **전면 디자인 리뉴얼:** 생동감 있는 캐주얼 아케이드 톤 UI, 파스텔 스타디움 트랙, 코치 클립보드 실시간 기록표, 스타디움 전광판 스킬 알림 적용
+- **캐릭터 직접 선택 픽창:** 다른 참가자와 중복되지 않게 원하는 캐릭터를 직접 선택 가능
+- **결과 이미지 공유:** 당첨자·전체 순위·각 참가자 캐릭터·URL이 한 장에 담긴 고해상도 PNG 결과 카드 생성(이미지 복사 / 저장 / 모바일 공유)
+- **방명록 탭 오픈:** 회사명 또는 닉네임으로 한 줄 응원과 당첨 후기를 남길 수 있는 방명록 추가
+- **레이스 규칙 개선:**
+  - 인원 변경 및 `다시하기` 시 입력해둔 참가자 이름 자동 유지
+  - 단일 당첨 조건 확정 시 조기 종료 / 미완주 시 자동 연장전 도입
+- **성능 최적화:** 60fps GPU 가속 이동(`translate3d`), 10Hz 리더보드 갱신, 모바일·태블릿·PC 반응형 최적화
 
 ---
 
-## ⚡ 게임 스킬 시스템
+## 게임 플레이
 
-레이스 중 **랜덤하게 발생**하는 6가지 스킬로 마지막까지 예측 불가능한 재미!
-
-<div align="center">
-
-| 스킬 | 이름 | 효과 |
-|:---:|:---:|:---|
-| 💣 | **대폭발** | 선두 2명이 3초간 속도 대폭 감소 |
-| ⚡ | **번개 공격** | 상위권 절반이 3초간 움직임 마비 |
-| 🚀 | **터보 부스터** | 하위권 2명이 6초간 폭발적 가속 |
-| 🌪️ | **대혼란** | 모든 참가자의 순위가 완전 뒤섞임 |
-| 🎯 | **저격** | 1등과 꼴찌의 위치가 즉시 교환 |
-| 🔥 | **각성** | 하위권 절반이 5초간 강력한 부스트 |
-
-</div>
-![image](https://github.com/user-attachments/assets/2de53edb-9f39-4575-83ed-c22695911fd9)
+1. **설정하기:** 참가 인원(2~8명), 게임 시간(20초 / 40초 / 60초), 당첨 조건(꼴찌 / 뒤에서 2등 / 기타 복수 선택)을 고르고 이름을 입력합니다. 캐릭터를 클릭해 원하는 캐릭터로 변경할 수 있습니다.
+2. **레이스 관전:** 출발과 동시에 자동 레이스가 진행되며, 40초·60초 모드에서는 랜덤 스킬이 발동해 마지막까지 결과를 예측할 수 없습니다.
+3. **결과 확인 & 공유:** 최종 당첨자와 전체 순위를 확인하고, 한 장의 결과 이미지로 바로 복사·공유할 수 있습니다.
 
 ---
 
-## 🎨 다양한 캐릭터
+## 스킬 시스템 (6종)
 
-**8가지 귀여운 애니메이션 캐릭터**가 여러분을 기다리고 있어요!
-
-
-
----
-
-## 📱 지원 환경
-
-<div align="center">
-
-| 기기 | 브라우저 | 성능 |
-|:---:|:---:|:---:|
-| **📱 모바일** | Chrome, Safari, Samsung | ⭐⭐⭐⭐⭐ |
-| **💻 데스크톱** | Chrome, Firefox, Edge | ⭐⭐⭐⭐⭐ |
-| **📟 태블릿** | 모든 주요 브라우저 | ⭐⭐⭐⭐⭐ |
-
-</div>
+| 스킬명 | 효과 |
+|:---|:---|
+| **대폭발** | 선두 2명의 속도가 대폭 감소하고 하위권이 가속합니다 |
+| **번개 공격** | 상위권 절반이 일시 마비되고 나머지 참가자가 가속합니다 |
+| **터보 부스터** | 하위권 2명이 폭발적으로 가속합니다 |
+| **대혼란** | 모든 참가자의 순위가 부드럽게 뒤섞입니다 |
+| **저격** | 1등과 꼴찌가 자리를 맞바꿉니다 |
+| **각성** | 하위권 전체가 강력하게 가속합니다 |
 
 ---
 
-## 🏆 사용 사례
-
-### 👔 **회사에서**
-```
-☕ 아침 커피 내기
-🍽️ 점심 메뉴 정하기  
-🎉 회식 장소 선정
-🎮 팀빌딩 게임
-```
-
-### 👥 **친구들과**
-```
-🍺 술값 내기
-🎬 영화 선택권
-🏠 청소 당번 정하기
-🎁 선물 사주기
-```
-
-### 🎓 **동아리/모임에서**
-```
-📍 모임 장소 정하기
-💰 회비 관리
-🎈 이벤트 진행
-🏆 상품 추첨
-```
-
----
-
-## 🛠️ 기술 정보
-
-<div align="center">
+## 기술 스택 & 구조
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Lottie](https://img.shields.io/badge/Lottie-00DDB3?style=flat-square&logo=lottie&logoColor=white)
 
-**🚀 빠른 로딩** • **📱 모바일 최적화** • **🎨 부드러운 애니메이션** • **🔍 SEO 최적화**
-
-</div>
-
----
-
-## 📝 라이선스 및 이용약관
-
-<div align="center">
-
-### 🔒 **독점 소프트웨어 - 저작권 보호**
-
-</div>
-
-#### 🟢 **허용 사항**
-- ✅ **개인적 사용** (친구들과 게임)
-- ✅ **사내/회사 내부용 사용** (커피내기 목적)
-- ✅ **학습 목적의 소스코드 열람**
-
-#### 🔴 **금지 사항**
-- ❌ **상업적 사용** (광고, 판매, 유료 서비스)
-- ❌ **소스코드 수정 및 개조**
-- ❌ **재배포** (원본 또는 수정된 형태)
-- ❌ **파생 작품 제작**
-
-
+```text
+coffeerun/
+├── index.html           # 메인 마크업, SEO 메타/JSON-LD, 모달
+├── styles.css           # 커피런 2.0 스타일 및 반응형 레이아웃
+├── config.js            # 게임 시간별 설정, 캐릭터 목록, API 설정
+├── main.js              # 앱 진입점 및 모달/탭 전역 바인딩
+├── game-controller.js   # 레이스 루프, 조기 종료/연장전, 결과 이미지 생성
+├── player.js            # 참가자 물리 이동, 스킬 상태, 스왑 보간
+├── race-renderer.js     # 스타디움 트랙, 코치 클립보드, 결과 화면 렌더링
+├── event-system.js      # 6종 랜덤 스킬 발동 및 전광판 알림
+├── guestbook.js         # 방명록 SWR 캐시, 페이지네이션, 등록 처리
+└── animations/          # Lottie 캐릭터 & 로딩 애니메이션 JSON
+```
 
 ---
 
-## 🎯 SEO 정보
+## 라이선스 및 이용약관
 
-<div align="center">
-
-**🔍 주요 검색 키워드**
-
-`커피내기` • `커피런` • `내기게임` • `복불복게임` • `뽑기게임` • `사내게임` • `팀빌딩게임`
-
-</div>
-
-### 📊 **최적화 요소**
-- ✅ 모바일 친화적 반응형 디자인
-- ✅ 빠른 페이지 로딩 속도 (< 3초)
-- ✅ 구조화 데이터 (JSON-LD) 적용
-- ✅ Open Graph & Twitter Cards
-- ✅ 완벽한 한국어 SEO
+- **허용:** 개인용 및 사내/회사 내부용 자유 이용, 학습 목적의 코드 열람
+- **금지:** 상업적 목적의 이용, 무단 수정·재배포 및 복제
 
 ---
 
-## 👨‍💻 개발자 정보
-
-<div align="center">
+## 개발자 정보
 
 **김준하 (drkim)**
 
-[![Email](https://img.shields.io/badge/📧_Email-drkim1239@gmail.com-red?style=flat-square&logo=gmail&logoColor=white)](mailto:drkim1239@gmail.com)
-[![Website](https://img.shields.io/badge/🌐_Website-coffeerun.kr-blue?style=flat-square&logo=web&logoColor=white)](https://coffeerun.kr)
-
-</div>
-
-### 📞 **문의 및 지원**
-
-| 📋 문의 유형 | 📬 연락 방법 |
-|:---:|:---:|
-| 🐛 **버그 신고** | [GitHub Issues](https://github.com/username/coffeerun/issues) |
-| ❓ **일반 문의** | drkim1239@gmail.com |
+- Website: https://coffeerun.kr
+- Blog: https://drkim-dev.tistory.com/1
+- Email: drkim1239@gmail.com
+- Issues: [GitHub Issues](https://github.com/drkim-dev/coffeerun/issues)
 
 ---
 
-## 📊 프로젝트 통계
-
-<div align="center">
-
-![GitHub stars](https://img.shields.io/github/stars/username/coffeerun?style=social)
-![GitHub forks](https://img.shields.io/github/forks/username/coffeerun?style=social)
-![GitHub last commit](https://img.shields.io/github/last-commit/username/coffeerun?style=flat-square)
-![Website](https://img.shields.io/website?url=https%3A%2F%2Fcoffeerun.kr&style=flat-square)
-
-</div>
-
----
-
-## 🎉 마지막으로
-
-<div align="center">
-
-### **커피런과 함께 더 재미있고 공정한 커피내기 문화를 만들어보세요!**
-
-게임에 대한 피드백이나 개선 아이디어가 있으시면 언제든 공유해주세요 💡
-
-### **☕ 즐거운 커피내기 되세요! 🎉**
-
-[![Play Now](https://img.shields.io/badge/🎮_지금_플레이하기-FF6B6B?style=for-the-badge&logo=game&logoColor=white)](https://coffeerun.kr)
-
----
-
-⭐ **이 프로젝트가 마음에 드셨다면 Star를 눌러주세요!** ⭐
-
-*Made with ❤️ in Seoul, South Korea*
-
-</div>
+*Copyright © 2025-2026. drkim*

@@ -35,6 +35,7 @@ class EventSystem {
             }
         ];
         this.usedEvents = [];
+        this.notificationTimer = null;
     }
 
         //  대폭발 이벤트 (조건부 알림/파티클)
@@ -43,19 +44,20 @@ class EventSystem {
                 const topPlayers = sorted.slice(0, Math.min(2, sorted.length));
                 const bottomPlayers = sorted.slice(Math.min(2, sorted.length));
                 
-                //  효과 표시 여부 체크
+                const stunDur = CONFIG.SKILL_SYSTEM.SKILL_DURATIONS.STUN;
+                const boostDur = Math.round(CONFIG.SKILL_SYSTEM.SKILL_DURATIONS.BOOST * 0.4);
                 if (CONFIG.SHOW_EFFECTS) {
-                    this.showEventNotification('💣 대폭발!', '선두 2명이 느려진다!', CONFIG.SKILL_SYSTEM.NOTIFICATION_DURATIONS.STUN);
+                    this.showEventNotification('대폭발', '선두 2명 감속', Math.max(stunDur, boostDur), 'nerf');
                 }
                 
                 //  동적 스킬 지속시간 사용
                 topPlayers.forEach(player => {
-                    player.applyStun(); // CONFIG에서 자동으로 지속시간 가져옴
+                    player.applyStun(stunDur);
                 });
 
                 //  동적 부스트 지속시간 사용
                 bottomPlayers.forEach(player => {
-                    player.applyBoost(Math.round(CONFIG.SKILL_SYSTEM.SKILL_DURATIONS.BOOST * 0.4)); // 2초 -> 동적 조정
+                    player.applyBoost(boostDur);
                 });
 
                 console.log('💣 대폭발! 상위권 스턴, 나머지 부스터!');
@@ -68,19 +70,20 @@ class EventSystem {
                 const targets = sorted.slice(0, targetCount);
                 const nonTargets = sorted.slice(targetCount);
                 
-                //  효과 표시 여부 체크
+                const stunDur = CONFIG.SKILL_SYSTEM.SKILL_DURATIONS.STUN;
+                const boostDur = Math.round(CONFIG.SKILL_SYSTEM.SKILL_DURATIONS.BOOST * 0.5);
                 if (CONFIG.SHOW_EFFECTS) {
-                    this.showEventNotification('⚡ 번개 공격!', '상위권이 마비된다!', CONFIG.SKILL_SYSTEM.NOTIFICATION_DURATIONS.STUN);
+                    this.showEventNotification('번개 공격', '상위권 일시 마비', Math.max(stunDur, boostDur), 'nerf');
                 }
                 
                 //  동적 스킬 지속시간 사용
                 targets.forEach(target => {
-                    target.applyStun(); // CONFIG에서 자동
+                    target.applyStun(stunDur);
                 });
 
                 //  동적 부스트 지속시간 사용
                 nonTargets.forEach(player => {
-                    player.applyBoost(Math.round(CONFIG.SKILL_SYSTEM.SKILL_DURATIONS.BOOST * 0.5)); // 2.5초 -> 동적 조정
+                    player.applyBoost(boostDur);
                 });
 
                 console.log('⚡ 번개 공격! 상위권 마비, 나머지 각성!');
@@ -91,14 +94,14 @@ class EventSystem {
                 const sorted = players.sort((a, b) => a.progress - b.progress);
                 const bottomPlayers = sorted.slice(0, Math.min(2, sorted.length));
                 
-                //  효과 표시 여부 체크
+                const boostDur = CONFIG.SKILL_SYSTEM.SKILL_DURATIONS.BOOST;
                 if (CONFIG.SHOW_EFFECTS) {
-                    this.showEventNotification('🚀 터보 부스터!', '꼴찌가 빨라진다!', CONFIG.SKILL_SYSTEM.NOTIFICATION_DURATIONS.BOOST);
+                    this.showEventNotification('터보 부스터', '하위권 급가속', boostDur, 'buff');
                 }
                 
                 //  동적 부스트 지속시간 사용
                 bottomPlayers.forEach(player => {
-                    player.applyBoost(); // CONFIG에서 자동
+                    player.applyBoost(boostDur);
                 });
 
                 console.log('🚀 터보 부스터! 하위권이 부스트되었습니다!');
@@ -109,14 +112,14 @@ class EventSystem {
                 const sorted = players.sort((a, b) => a.progress - b.progress);
                 const bottomHalf = sorted.slice(0, Math.ceil(sorted.length / 2));
                 
-                //  효과 표시 여부 체크
+                const boostDur = CONFIG.SKILL_SYSTEM.SKILL_DURATIONS.BOOST;
                 if (CONFIG.SHOW_EFFECTS) {
-                    this.showEventNotification('🔥 각성!', '하위권이 각성한다!', CONFIG.SKILL_SYSTEM.NOTIFICATION_DURATIONS.BOOST);
+                    this.showEventNotification('각성', '하위권 전체 가속', boostDur, 'buff');
                 }
                 
                 //  동적 부스트 지속시간 사용
                 bottomHalf.forEach(player => {
-                    player.applyBoost(); // CONFIG에서 자동
+                    player.applyBoost(boostDur);
                 });
 
                 console.log('🔥 각성! 하위권이 각성했습니다!');
@@ -127,9 +130,8 @@ class EventSystem {
                 const activePlayers = players.filter(p => !p.finished);
                 if (activePlayers.length < 2) return;
                 
-                //  효과 표시 여부 체크
                 if (CONFIG.SHOW_EFFECTS) {
-                    this.showEventNotification('🌪️ 대혼란!', '모든 순위가 뒤바뀐다!', CONFIG.SKILL_SYSTEM.NOTIFICATION_DURATIONS.INSTANT);
+                    this.showEventNotification('대혼란', '전체 순위 셔플', CONFIG.SKILL_SYSTEM.NOTIFICATION_DURATIONS.INSTANT, 'chaos');
                 }
                 
                 // progress 기준으로 섞기
@@ -142,18 +144,9 @@ class EventSystem {
                     [shuffledProgress[i], shuffledProgress[j]] = [shuffledProgress[j], shuffledProgress[i]];
                 }
                 
-                // progress 재배정
+                // progress 부드럽게 슬라이드 교환 (0.8초)
                 activePlayers.forEach((player, index) => {
-                    player.progress = shuffledProgress[index];
-                    
-                    //  파티클 효과도 조건부 표시
-                    if (CONFIG.SHOW_EFFECTS) {
-                        this.addParticleEffect(player.element, '🌪️', '#a29bfe');
-                        
-                        setTimeout(() => {
-                            this.addParticleEffect(player.element, '💫', '#a29bfe');
-                        }, 200 * index);
-                    }
+                    player.startSwapTo(shuffledProgress[index], 800);
                 });
                 
                 console.log('🌪️ 대혼란! 모든 순위가 뒤바뀌었습니다!');
@@ -163,55 +156,42 @@ class EventSystem {
             snipeEvent(players) {
                 if (players.length < 2) return;
                 
-                //  효과 표시 여부 체크
                 if (CONFIG.SHOW_EFFECTS) {
-                    this.showEventNotification('🎯 저격!', '1등이 꼴찌가 된다!', CONFIG.SKILL_SYSTEM.NOTIFICATION_DURATIONS.INSTANT);
+                    this.showEventNotification('저격', '1등과 꼴찌 자리 교체', CONFIG.SKILL_SYSTEM.NOTIFICATION_DURATIONS.INSTANT, 'chaos');
                 }
                 
                 const sorted = players.sort((a, b) => b.progress - a.progress);
                 const first = sorted[0];
                 const last = sorted[sorted.length - 1];
                 
-                // progress 교환
-                const tempProgress = first.progress;
-                first.progress = last.progress;
-                last.progress = tempProgress;
-                
-                //  파티클 효과도 조건부 표시
-                if (CONFIG.SHOW_EFFECTS) {
-                    this.addParticleEffect(first.element, '🎯', '#e17055');
-                    this.addParticleEffect(last.element, '🚀', '#e17055');
-                    
-                    setTimeout(() => {
-                        this.addParticleEffect(first.element, '💫', '#e17055');
-                        this.addParticleEffect(last.element, '💫', '#e17055');
-                    }, 300);
-                }
+                // 1등과 꼴찌가 트랙 위에서 서로 스쳐 지나가며 0.85초 동안 부드럽게 자리 교환
+                const firstProgress = first.progress;
+                const lastProgress = last.progress;
+                first.startSwapTo(lastProgress, 850);
+                last.startSwapTo(firstProgress, 850);
                 
                 console.log('🎯 저격! 1등과 꼴찌가 자리를 바꿨습니다!');
             }
 
-            //  이벤트 알림 표시 (동적 지속시간 매개변수 추가)
-            showEventNotification(title, description, duration = null) {
-                // duration이 null이면 기본값 사용
-                const notificationDuration = duration || CONFIG.SKILL_SYSTEM.NOTIFICATION_DURATIONS.INSTANT;
+            // 스타디움 전광판 스킬 알림 (화면 중앙 상단 오버레이, 캐릭터 스킬 지속시간과 정확히 동기화)
+            showEventNotification(title, description, duration = null, type = 'nerf') {
+                const notificationDuration = duration || 1800;
+                const notification = document.getElementById('eventNotification') || document.getElementById('trackEventNotification');
+                if (!notification) return;
                 
-                const notification = document.getElementById('eventNotification');
-                
-                let bgColor = '#ff4757';
-                if (title.includes('🚀') || title.includes('🔥')) bgColor = '#00b894';
-                else if (title.includes('⚡') || title.includes('💣')) bgColor = '#fdcb6e';
-                else if (title.includes('🌪️') || title.includes('🎯')) bgColor = '#a29bfe';
-                
-                notification.style.background = `linear-gradient(45deg, ${bgColor}, ${bgColor}cc)`;
+                notification.className = `event-notification event-${type}`;
                 notification.innerHTML = `
-                    <div style="font-size: 20px; margin-bottom: 8px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">${title}</div>
-                    <div style="font-size: 14px; opacity: 0.95; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">${description}</div>
+                    <span class="event-dot"></span>
+                    <span class="event-title">${title}</span>
+                    <span class="event-sep">·</span>
+                    <span class="event-desc">${description}</span>
                 `;
-                notification.style.display = 'block';
+                notification.style.display = 'inline-flex';
                 
-                setTimeout(() => {
+                if (this.notificationTimer) clearTimeout(this.notificationTimer);
+                this.notificationTimer = setTimeout(() => {
                     notification.style.display = 'none';
+                    this.notificationTimer = null;
                 }, notificationDuration);
             }
 
@@ -239,7 +219,14 @@ class EventSystem {
     // 이벤트 시스템 리셋
     reset() {
         this.usedEvents = [];
-        console.log('이벤트 시스템 리셋');
+        if (this.notificationTimer) {
+            clearTimeout(this.notificationTimer);
+            this.notificationTimer = null;
+        }
+        const trackNoti = document.getElementById('trackEventNotification');
+        if (trackNoti) trackNoti.style.display = 'none';
+        const notification = document.getElementById('eventNotification');
+        if (notification) notification.style.display = 'none';
     }
 
     //  파티클 효과 함수 (저격, 대혼란용)

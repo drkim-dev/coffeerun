@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    
+
     <!-- 기본 SEO -->
     <title>[커피런] - 신개념 커피내기 게임 | 레이싱 내기게임</title>
     <meta name="description" content="회사나 친구들과 함께하는 재미있는 커피내기 게임! 1분안에 끝나는 복불복 레이싱 으로 누가 커피를 살지 정해보세요. 모바일 지원, 무료게임, 커피런, 커피내기, 커피내기게임, 내기게임, 커피내기 사이트, 달리기 게임">
@@ -12,9 +12,10 @@
     <meta name="robots" content="index, follow">
     <meta name="language" content="ko">
 
-    <!-- Canonical URL (중복 콘텐츠 방지) -->
+    <!-- Canonical URL -->
     <link rel="canonical" href="https://coffeerun.kr">
-    <!-- Open Graph (소셜 미디어 공유) -->
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="[커피런] - 신개념 커피내기 게임">
     <meta property="og:description" content="1분만에 끝나는 재미있는 커피내기 게임! 회사나 친구들과 함께 누가 커피를 살지 정해보세요.">
@@ -24,25 +25,29 @@
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="커피런">
     <meta property="og:locale" content="ko_KR">
-    
+
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="[커피런] - 신개념 커피내기 게임">
     <meta name="twitter:description" content="1분만에 끝나는 재미있는 커피내기 게임!">
     <meta name="twitter:image" content="https://coffeerun.kr/og-image.png">
-    
+
     <!-- 모바일 최적화 -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="커피런">
-    
-    <!-- 네이버 파비콘 설정 (절대 경로 사용, rel 속성 중복 제거) -->
-    <link rel="shortcut icon" href="https://coffeerun.kr/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://coffeerun.kr/apple-touch-icon.png">
 
-    <!--Font Awesome 추가-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 파비콘 -->
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <!-- 웹폰트: Pretendard & Black Han Sans -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Outfit:wght@800;900&display=swap" rel="stylesheet">
 
     <!-- 구조화 데이터 (JSON-LD) -->
     <script type="application/ld+json">
@@ -74,7 +79,7 @@
         "keywords": "커피내기, 커피런, 내기게임, 복불복게임, 뽑기게임, 사내게임, 커피내기앱, 랜덤게임, 내기게임, 커피내기 게임, 경주게임, 달리기게임, 레이싱게임,커피내기 달리기 게임, 벌칙게임사이트"
     }
     </script>
-    
+
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -116,7 +121,6 @@
     }
     </script>
 
-    <!-- 게임 정보 구조화 데이터 -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -137,8 +141,7 @@
     }
     </script>
 
-    <!-- Google Analytics (선택사항) -->
-    <!-- Google tag (gtag.js) -->
+    <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-MQLRNE8RM0"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -146,245 +149,350 @@
         gtag('js', new Date());
         gtag('config', 'G-MQLRNE8RM0');
     </script>
+
     <link rel="stylesheet" href="styles.css">
-    <!-- Lottie.js 라이브러리 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 </head>
 <body>
-    <h1 class="title">🏁 커피런 ☕</h1>
-    
-    <div class="setup-container">
-        <div class="player-count-selector">
-            <label>🏃‍♂️ 참가 인원 선택:</label>
-            <div class="count-buttons">
-                <button class="count-btn" data-count="2">2명</button>
-                <button class="count-btn active" data-count="3">3명</button>
-                <button class="count-btn" data-count="4">4명</button>
-                <button class="count-btn" data-count="5">5명</button>
-                <button class="count-btn" data-count="6">6명</button>
-                <button class="count-btn" data-count="7">7명</button>
-                <button class="count-btn" data-count="8">8명</button>
-            </div>
-        </div>
-
-
-        <div class="game-settings-container">
-            <!-- 왼쪽: 게임 시간 -->
-            <div class="game-time-selector">
-                <label>⏱️ 게임 시간:</label>
-                <div class="time-buttons">
-                    <button class="time-btn active" data-time="20">20초 <span class="time-recommended">추천</span></button>
-                    <button class="time-btn" data-time="40">40초</button>
-                    <button class="time-btn" data-time="60">60초</button>
-                </div>
-            </div>
-            <div class="loser-rank-selector">
-                <label>☕ 당첨자 선택:</label>
-                <div class="rank-buttons">
-                    <button class="rank-btn active" data-rank="1" data-type="single">꼴찌</button>
-                    <button class="rank-btn" data-type="custom">기타</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="player-inputs-grid" id="playerInputs"></div>
-            <div class="game-help-buttons">
-                <button class="help-btn" onclick="showGameRules()" title="게임 규칙">
-                    📖 게임규칙
-                </button>
-                <button class="help-btn" onclick="showSkillGuide()" title="스킬 설명">
-                    ⚡ 스킬정보
+    <div class="app-shell">
+        <header class="game-logo">
+            <div class="title-wrap">
+                <h1 class="title">커피런!</h1>
+                <button type="button" class="new-bubble" onclick="showNoticeModal()" aria-label="커피런 2.0 출시 공지 보기" title="커피런 2.0 공지사항">
+                    <span class="new-bubble-tag">NEW</span>
+                    <span class="new-bubble-ver">2.0</span>
                 </button>
             </div>
-        <button class="start-btn" onclick="startGame()">🚀 레이스 시작!</button>
-            <div class="game-info-text">
-                <p>🎮 CoffeeRun v1.3 - 신개념 커피 내기 레이싱 게임 🎮</p>
-                <style>
-                  .blog-link {
-                    color: #feca57;
-                    text-decoration: none; /* 기본 밑줄 제거 */
-                    border-bottom: 1.5px solid #feca57; /* 밑줄 대체 */
-                    padding-bottom: 2px; /* 밑줄과 텍스트 간격 */
-                    transition: all 0.2s ease;
-                  }
-                
-                  .blog-link:hover {
-                    color: #ff6b6b;
-                    border-bottom-color: #ff6b6b;
-                  }
-                
-                  .blog-icon {
-                    margin-left: 5px;
-                    font-size: 0.9em;
-                  }
-                </style>
-                <p>
-                  개발자: 
-                  <a href="https://drkim-dev.tistory.com/1" target="_blank" class="blog-link">김준하<i class="fas fa-arrow-up-right-from-square blog-icon"></i>
-                  </a>
-                </p>
-                <p>문의: drkim1239@gmail.com</p>      
-            </div>
-    </div>
-    
-    <!-- 게임규칙 모달 -->
-    <!-- 게임규칙 모달 (기존 내용을 그리드 형태로 변경) -->
-            <div class="modal-overlay" id="rulesModal">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h2>📖 게임 규칙</h2>
-                        <button class="modal-close" onclick="closeModal('rulesModal')">&times;</button>
+            <div class="sub-text">신개념 커피 내기 레이싱 게임</div>
+        </header>
+
+        <!-- 로비 상단 폴더 탭 (게임 설정 | 방명록) -->
+        <div class="lobby-tabs" id="lobbyTabs">
+            <button type="button" class="lobby-tab active" data-tab="game" onclick="switchLobbyTab('game')">게임 설정</button>
+            <button type="button" class="lobby-tab" data-tab="guestbook" onclick="switchLobbyTab('guestbook')">
+                <span>방명록</span>
+                <span class="lobby-tab-badge" id="gbCountBadge">0</span>
+            </button>
+        </div>
+
+        <main class="setup-container">
+            <div class="lobby-pane active" id="lobbyGamePane">
+            <!-- 참가 인원 -->
+            <section class="player-count-selector">
+                <label class="sec-title">참가 인원 선택</label>
+                <div class="count-buttons">
+                    <button type="button" class="count-btn" data-count="2">2명</button>
+                    <button type="button" class="count-btn active" data-count="3">3명</button>
+                    <button type="button" class="count-btn" data-count="4">4명</button>
+                    <button type="button" class="count-btn" data-count="5">5명</button>
+                    <button type="button" class="count-btn" data-count="6">6명</button>
+                    <button type="button" class="count-btn" data-count="7">7명</button>
+                    <button type="button" class="count-btn" data-count="8">8명</button>
+                </div>
+            </section>
+
+            <!-- 게임 시간 & 당첨자 선택 -->
+            <section class="game-settings-container">
+                <div class="tray game-time-selector">
+                    <label class="sec-title">게임 시간</label>
+                    <div class="time-buttons">
+                        <button type="button" class="time-btn active" data-time="20">
+                            <span>20초</span>
+                            <span class="time-recommended">추천</span>
+                        </button>
+                        <button type="button" class="time-btn" data-time="40">40초</button>
+                        <button type="button" class="time-btn" data-time="60">60초</button>
                     </div>
-                    <div class="modal-body">
-                        <div class="rules-container">
-                            <!-- 게임 목표 -->
-                            <div class="rule-hero">
-                                <div class="rule-hero-icon">🎯</div>
-                                <div class="rule-hero-content">
-                                    <h3>게임 목표</h3>
-                                    <p>선택한 등수에 맞춰 커피 당첨자를 정하는 재미있는 레이싱 게임!</p>
+                </div>
+
+                <div class="tray loser-rank-selector">
+                    <label class="sec-title">당첨자 선택</label>
+                    <div class="rank-buttons">
+                        <button type="button" class="rank-btn active" data-rank="1" data-type="single">꼴찌</button>
+                        <button type="button" class="rank-btn" data-type="custom">기타</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 출전 선수 입력 -->
+            <section class="players-section">
+                <div class="sec-title-row">
+                    <label class="sec-title">출전 선수</label>
+                    <span class="sec-hint">캐릭터 클릭해서 변경</span>
+                </div>
+                <div class="player-inputs-grid" id="playerInputs"></div>
+            </section>
+
+            <!-- 도움말 버튼 (커스텀 게임 SVG 아이콘) -->
+            <div class="game-help-buttons">
+                <button type="button" class="help-btn" onclick="showGameRules()" title="게임 규칙">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                    </svg>
+                    <span>게임규칙</span>
+                </button>
+                <button type="button" class="help-btn" onclick="showSkillGuide()" title="스킬 설명">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="#FFE135" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    <span>스킬정보</span>
+                </button>
+            </div>
+
+            <!-- 레이스 시작 -->
+            <button type="button" class="start-btn" onclick="startGame()">출발하기!</button>
+
+            <!-- 카드 내부 중앙 공지 캡슐 (화이트 레드 필) -->
+            <div class="inline-notice-bar" onclick="showNoticeModal()" role="button" tabindex="0">
+                <span class="inline-notice-tag">공지</span>
+                <span class="inline-notice-txt">커피런 2.0 출시!</span>
+                <span class="inline-notice-btn" aria-hidden="true">›</span>
+            </div>
+
+            <div class="game-info-text">
+                <p>
+                    개발자: <a href="https://drkim-dev.tistory.com/1" target="_blank" rel="noopener noreferrer" class="blog-link">김준하 ↗</a>
+                </p>
+                <p>문의: <a href="mailto:drkim1239@gmail.com" class="blog-link">drkim1239@gmail.com</a></p>
+            </div>
+            </div> <!-- /#lobbyGamePane -->
+
+            <!-- 방명록 탭 패널 -->
+            <div class="lobby-pane" id="lobbyGuestbookPane">
+                <form class="guestbook-form" id="guestbookForm">
+                    <div class="gb-input-row">
+                        <input type="text" id="gbNameInput" placeholder="회사명 또는 닉네임" maxlength="16" autocomplete="off" required>
+                        <span class="gb-counter" id="gbCounter">0/100</span>
+                    </div>
+                    <div class="gb-msg-row">
+                        <input type="text" id="gbMessageInput" placeholder="한 줄 응원이나 후기를 남겨주세요!" maxlength="100" autocomplete="off" required>
+                        <button type="submit" class="gb-submit-btn" id="gbSubmitBtn">등록</button>
+                    </div>
+                    <div class="gb-status" id="gbStatus"></div>
+                </form>
+
+                <div class="guestbook-list" id="guestbookList">
+                    <div class="gb-empty">불러오는 중...</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 레이스 화면 -->
+        <section class="race-container" id="raceContainer">
+            <div class="race-hud">
+                <div class="race-hud-title">
+                    <span class="race-hud-logo">커피런!</span>
+                    <span class="race-hud-sep" aria-hidden="true"></span>
+                    <span class="race-hud-sub">신개념 커피 내기 레이싱 게임</span>
+                </div>
+                <div class="time-display">
+                    <span class="time-label">남은 시간</span>
+                    <span id="timeLeft">20.0s</span>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="race-track" id="raceTrack">
+                <!-- 트랙 요소들이 동적으로 생성됩니다 -->
+            </div>
+        </section>
+
+        <footer class="footer-copyright">
+            <span>Copyright © 2025-2026. <a href="https://github.com/drkim-dev" target="_blank" rel="noopener noreferrer">drkim</a></span>
+            <span>개인용 및 사내용으로 자유롭게 사용할 수 있으나, 상업적 목적의 이용 및 복제는 금지됩니다.</span>
+        </footer>
+    </div>
+
+    <!-- 게임규칙 모달 -->
+    <div class="modal-overlay" id="rulesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>게임 규칙</h2>
+                <button type="button" class="modal-close" onclick="closeModal('rulesModal')" aria-label="닫기">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="rules-container">
+                    <div class="rule-hero">
+                        <div class="rule-hero-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#142557" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9" fill="#FFE135"/>
+                                <circle cx="12" cy="12" r="5" fill="#FFFFFF"/>
+                                <circle cx="12" cy="12" r="2" fill="#F03647"/>
+                            </svg>
+                        </div>
+                        <div class="rule-hero-content">
+                            <h3>게임 목표</h3>
+                            <p>선택한 등수에 맞춰 커피 당첨자를 정하는 스릴 넘치는 레이싱 게임!</p>
+                        </div>
+                    </div>
+
+                    <div class="rule-section">
+                        <h4>게임 진행 방법</h4>
+                        <div class="rule-steps">
+                            <div class="rule-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h5>참가 인원 선택</h5>
+                                    <p>2~8명 중 원하는 인원수를 선택하세요</p>
                                 </div>
                             </div>
-
-                            <!-- 게임 진행 단계 -->
-                            <div class="rule-section">
-                                <h4>🏁 게임 진행 방법</h4>
-                                <div class="rule-steps">
-                                    <div class="rule-step">
-                                        <div class="step-number">1</div>
-                                        <div class="step-content">
-                                            <h5>참가 인원 선택</h5>
-                                            <p>2~8명 중 원하는 인원수를 선택하세요</p>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="rule-step">
-                                        <div class="step-number">2</div>
-                                        <div class="step-content">
-                                            <h5>시간, 당첨 등수 선택</h5>
-                                            <p>꼴찌, 기타(복수선택)</p>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="rule-step">
-                                        <div class="step-number">3</div>
-                                        <div class="step-content">
-                                            <h5>참가자 이름 입력</h5>
-                                            <p>각 참가자의 이름을 입력하고 레이스 시작!</p>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="rule-step">
-                                        <div class="step-number">4</div>
-                                        <div class="step-content">
-                                            <h5>레이스 관전</h5>
-                                            <p>자동 진행되는 레이스를 관전하세요</p>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="rule-step">
-                                        <div class="step-number">5</div>
-                                        <div class="step-content">
-                                            <h5>당첨자 확인</h5>
-                                            <p>결과 발표와 함께 커피 당첨자를 확인!</p>
-                                        </div>
-                                    </div>
+                            <div class="rule-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h5>시간, 당첨 등수 선택</h5>
+                                    <p>꼴찌, 기타(복수선택)</p>
                                 </div>
                             </div>
+                            <div class="rule-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h5>참가자 이름 입력</h5>
+                                    <p>각 참가자의 이름을 입력하고 레이스 시작!</p>
+                                </div>
+                            </div>
+                            <div class="rule-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h5>레이스 관전</h5>
+                                    <p>자동 진행되는 레이스를 관전하세요</p>
+                                </div>
+                            </div>
+                            <div class="rule-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h5>당첨자 확인</h5>
+                                    <p>결과 발표와 함께 커피 당첨자를 확인!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                            <!-- 게임 특징 -->
-                            <div class="rule-section">
-                                <h4>✨ 게임 특징</h4>
-                                <div class="rule-features">
-                                    <div class="feature-card">
-                                        <span class="feature-icon">⚡</span>
-                                        <div class="feature-text">
-                                            <strong>랜덤 이벤트</strong>
-                                            <small>다양한 스킬로 순위 대변동</small>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="feature-card">
-                                        <span class="feature-icon">📊</span>
-                                        <div class="feature-text">
-                                            <strong>실시간 순위</strong>
-                                            <small>진행 상황을 실시간 확인</small>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="feature-card">
-                                        <span class="feature-icon">📱</span>
-                                        <div class="feature-text">
-                                            <strong>모바일 최적화</strong>
-                                            <small>언제 어디서나 간편하게</small>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="feature-card">
-                                        <span class="feature-icon">🎮</span>
-                                        <div class="feature-text">
-                                            <strong>자동 진행</strong>
-                                            <small>별도 조작 없이 관전만</small>
-                                        </div>
-                                    </div>
+                    <div class="rule-section">
+                        <h4>게임 특징</h4>
+                        <div class="rule-features">
+                            <div class="feature-card">
+                                <span class="feature-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFE135" stroke="#142557" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                </span>
+                                <div class="feature-text">
+                                    <strong>랜덤 이벤트</strong>
+                                    <small>다양한 스킬로 순위 대변동</small>
+                                </div>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#142557" stroke-width="2.4" stroke-linecap="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                                </span>
+                                <div class="feature-text">
+                                    <strong>실시간 순위</strong>
+                                    <small>진행 상황을 실시간 확인</small>
+                                </div>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#142557" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" x2="12" y1="18" y2="18.01" stroke-width="3" stroke-linecap="round"/></svg>
+                                </span>
+                                <div class="feature-text">
+                                    <strong>모바일 최적화</strong>
+                                    <small>언제 어디서나 간편하게</small>
+                                </div>
+                            </div>
+                            <div class="feature-card">
+                                <span class="feature-icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#43E97B" stroke="#142557" stroke-width="2.2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                                </span>
+                                <div class="feature-text">
+                                    <strong>자동 진행</strong>
+                                    <small>별도 조작 없이 관전만</small>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
 
-    <!-- 스킬정보 모달 -->
+    <!-- 스킬정보 모달 (커스텀 게임 벡터 배지) -->
     <div class="modal-overlay" id="skillModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>⚡ 스킬 정보</h2>
-                <button class="modal-close" onclick="closeModal('skillModal')">&times;</button>
+                <h2>스킬 정보</h2>
+                <button type="button" class="modal-close" onclick="closeModal('skillModal')" aria-label="닫기">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="skill-grid">
                     <div class="skill-item">
-                        <div class="skill-icon">💣</div>
+                        <div class="skill-icon skill-nerf" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#142557" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="13" r="7" fill="#FF6B78"/>
+                                <path d="M14.5 6.5 17 4"/>
+                                <path d="M18 2v2"/><path d="M21 5h-2"/>
+                            </svg>
+                        </div>
                         <div class="skill-info">
                             <h4>대폭발</h4>
-                            <p>선두 3명이 크게 느려집니다</p>
+                            <p>선두 2명이 크게 느려집니다</p>
                         </div>
                     </div>
-                    
                     <div class="skill-item">
-                        <div class="skill-icon">⚡</div>
+                        <div class="skill-icon skill-nerf" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFE135" stroke="#142557" stroke-width="2.2" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </div>
                         <div class="skill-info">
                             <h4>번개 공격</h4>
                             <p>상위권이 마비됩니다</p>
                         </div>
                     </div>
-                    
                     <div class="skill-item">
-                        <div class="skill-icon">🚀</div>
+                        <div class="skill-icon skill-buff" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#142557" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" fill="#FF6B78"/>
+                                <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" fill="#43E97B"/>
+                            </svg>
+                        </div>
                         <div class="skill-info">
                             <h4>터보 부스터</h4>
-                            <p>꼴찌가 폭발적으로 빨라집니다</p>
+                            <p>하위권이 폭발적으로 빨라집니다</p>
                         </div>
                     </div>
-                    
                     <div class="skill-item">
-                        <div class="skill-icon">🌪️</div>
+                        <div class="skill-icon skill-chaos" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#142557" stroke-width="2.4" stroke-linecap="round">
+                                <path d="M21 4H3"/><path d="M18 8H6"/><path d="M19 12H9"/><path d="M16 16h-6"/><path d="M11 20H9"/>
+                            </svg>
+                        </div>
                         <div class="skill-info">
                             <h4>대혼란</h4>
                             <p>모든 순위가 뒤바뀝니다</p>
                         </div>
                     </div>
-                    
                     <div class="skill-item">
-                        <div class="skill-icon">🎯</div>
+                        <div class="skill-icon skill-chaos" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#142557" stroke-width="2.2">
+                                <circle cx="12" cy="12" r="8" fill="#FFFFFF"/>
+                                <circle cx="12" cy="12" r="3" fill="#F03647"/>
+                                <line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/>
+                                <line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/>
+                            </svg>
+                        </div>
                         <div class="skill-info">
                             <h4>저격</h4>
                             <p>1등과 꼴찌가 자리를 바꿉니다</p>
                         </div>
                     </div>
-                    
                     <div class="skill-item">
-                        <div class="skill-icon">🔥</div>
+                        <div class="skill-icon skill-buff" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                                <path d="M12 2.2C14.8 5.2 18.5 8.4 18.5 13.5C18.5 17.5 15.6 20.8 12 20.8C8.4 20.8 5.5 17.5 5.5 13.5C5.5 10.6 7.1 8.1 8.6 6.4C8.4 8.3 9.2 9.4 10.2 9.8C9.7 7.1 10.4 4.3 12 2.2Z" fill="#FF5A1F" stroke="#142557" stroke-width="2"/>
+                                <path d="M12 11.2C13.6 12.8 14.8 14.4 14.8 16.5C14.8 18.2 13.5 19.6 12 19.6C10.5 19.6 9.2 18.2 9.2 16.5C9.2 14.9 10.2 13.4 12 11.2Z" fill="#FFE135"/>
+                            </svg>
+                        </div>
                         <div class="skill-info">
                             <h4>각성</h4>
                             <p>하위권 전체가 각성합니다</p>
@@ -397,60 +505,119 @@
 
     <!-- 기타 등수 선택 모달 -->
     <div class="modal-overlay" id="customRanksModal">
-        <div class="modal-content">
+        <div class="modal-content modal-content-sm">
             <div class="modal-header">
-                <h2>🎯 당첨 등수 선택</h2>
-                <button class="modal-close" onclick="closeModal('customRanksModal')">&times;</button>
+                <h2>당첨 등수 선택</h2>
+                <button type="button" class="modal-close" onclick="closeModal('customRanksModal')" aria-label="닫기">&times;</button>
             </div>
             <div class="modal-body">
-                <p>당첨시킬 등수를 선택해주세요 (복수 선택 가능)</p>
-                <div class="rank-selection-grid" id="rankSelectionGrid">
-                    <!-- 동적으로 생성됩니다 -->
-                </div>
+                <p class="modal-desc">당첨시킬 등수를 선택해주세요 (복수 선택 가능)</p>
+                <div class="rank-selection-grid" id="rankSelectionGrid"></div>
                 <div class="modal-actions">
-                    <button class="modal-btn cancel-btn" onclick="cancelCustomSelection()">취소</button>
-                    <button class="modal-btn confirm-btn" onclick="confirmCustomSelection()">확인</button>
+                    <button type="button" class="modal-btn cancel-btn" onclick="cancelCustomSelection()">취소</button>
+                    <button type="button" class="modal-btn confirm-btn" onclick="confirmCustomSelection()">확인</button>
                 </div>
             </div>
         </div>
     </div>
-    
+
+    <!-- 캐릭터 선택 픽창 모달 -->
+    <div class="modal-overlay" id="characterPickerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="characterPickerTitle">캐릭터 선택</h2>
+                <button type="button" class="modal-close" onclick="closeCharacterPicker()" aria-label="닫기">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">원하는 캐릭터를 선택하세요 (다른 참가자와 중복 불가)</p>
+                <div class="character-picker-grid" id="characterPickerGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 커피런 2.0 출시 공지사항 모달 -->
+    <div class="modal-overlay" id="noticeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="notice-header-title">
+                    <h2>커피런 2.0 출시 안내</h2>
+                    <span class="notice-header-date">2026.12.31</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closeModal('noticeModal')" aria-label="닫기">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="notice-body">
+                    <div class="notice-hero">
+                        <span class="notice-hero-pill">UPDATE v2.0</span>
+                        <h3>그동안 커피런을 이용해 주셔서 감사합니다!</h3>
+                        <p>
+                            2025년 7월 처음 커피런을 오픈한 이후, 그동안 정말 많은 분들이 찾아주시고 즐겨주셨습니다.
+                            회사에서, 친구들과 함께 커피런으로 즐거운 시간을 보내주신 모든 분들께 진심으로 감사드립니다.
+                            보내주신 사랑에 보답하고자 훨씬 깔끔하고 생동감 있는 디자인의 <strong>커피런 2.0</strong>으로 새롭게 단장해 돌아왔습니다.
+                        </p>
+                    </div>
+
+                    <div class="notice-section">
+                        <h4>기존의 재미와 공정함은 그대로입니다</h4>
+                        <p>
+                            디자인은 완전히 새로워졌지만, 여러분이 익숙하게 즐기시던
+                            <strong>6가지 랜덤 스킬(대폭발, 번개 공격, 터보 부스터, 대혼란, 저격, 각성)</strong>과
+                            <strong>공정한 레이스 로직은 기존과 동일하게 유지</strong>했습니다.
+                            처음 켜셔도 어색함 없이 바로 한 판 즐기실 수 있어요.
+                        </p>
+                    </div>
+
+                    <div class="notice-section">
+                        <h4>2.0에서 달라진 점</h4>
+                        <ul class="notice-list">
+                            <li>전체 화면 디자인 리뉴얼 및 코치 클립보드 실시간 기록표 적용</li>
+                            <li>원하는 캐릭터를 중복 없이 직접 고를 수 있는 캐릭터 선택 기능 추가</li>
+                            <li>
+                                상단 <strong>방명록 탭</strong> 신규 오픈 — 회사명 또는 닉네임으로 한 줄 응원이나 당첨 후기를 남겨보세요!
+                                <button type="button" class="notice-gb-link" onclick="closeModal('noticeModal'); switchLobbyTab('guestbook');">방명록 바로가기 →</button>
+                            </li>
+                            <li>인원 변경이나 다시하기 시 입력해둔 참가자 이름 유지</li>
+                            <li>단일 당첨 조기 승부 확정 및 미완주 시 자동 연장전 도입</li>
+                            <li>결과 공유 버튼 추가 및 모바일/PC 렌더링 성능 최적화</li>
+                        </ul>
+                    </div>
+
+                    <p class="notice-sign">
+                        앞으로도 점심 먹고 가볍게 한 판 즐겨주세요.<br>
+                        버그 제보나 좋은 아이디어는 언제든 편하게 메일 보내주시면 감사하겠습니다!<br>
+                        <strong>— 개발자 김준하 드림</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 로딩 페이지 오버레이 -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-container">
-            <!-- 로딩 애니메이션 -->
-            <div class="loading-animation" id="loadingAnimation">
-                <!-- Lottie 로딩 애니메이션이 여기에 들어감 -->
-            </div>
-            
-            <!-- 로딩 텍스트 -->
+            <div class="loading-animation" id="loadingAnimation"></div>
             <div class="loading-title">게임 준비 중...</div>
-            
-            <!-- 게임 설정 요약 -->
+
             <div class="game-settings-summary" id="gameSettingsSummary">
                 <div class="setting-item">
-                    <span class="setting-label">참가자:</span>
+                    <span class="setting-label">참가자</span>
                     <span class="setting-value" id="summaryPlayerCount">3명</span>
                 </div>
                 <div class="setting-item">
-                    <span class="setting-label">게임시간:</span>
+                    <span class="setting-label">게임시간</span>
                     <span class="setting-value" id="summaryGameTime">20초</span>
                 </div>
                 <div class="setting-item">
-                    <span class="setting-label">당첨조건:</span>
+                    <span class="setting-label">당첨조건</span>
                     <span class="setting-value" id="summaryWinCondition">꼴찌</span>
                 </div>
             </div>
-            
-            <!-- 게임 팁 -->
+
             <div class="game-tip-container">
-                <div class="tip-icon">💡</div>
-                <div class="game-tip" id="gameTip">
-                    스킬 발동시 순위표 색깔이 바뀝니다
-                </div>
+                <span class="tip-pill">TIP</span>
+                <div class="game-tip" id="gameTip">스킬 발동시 순위표 색깔이 바뀝니다</div>
             </div>
-            
-            <!-- 로딩 프로그레스 -->
+
             <div class="loading-progress">
                 <div class="progress-bar-container">
                     <div class="progress-bar-fill" id="loadingProgressFill"></div>
@@ -460,98 +627,105 @@
         </div>
     </div>
 
-    <div class="race-container" id="raceContainer">
-        <div class="race-info">
-            <div class="time-display">
-                <div>⏰ 남은 시간: <span id="timeLeft"></span></div>
-            </div>
-        </div>
-        
-        <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-        
-        <div class="race-track" id="raceTrack">
-            <!-- 트랙 요소들이 동적으로 생성됩니다 -->
-        </div>
-    </div>
-    
     <!-- 이벤트 알림 -->
     <div class="event-notification" id="eventNotification"></div>
-    
+
     <!-- 카운트다운 -->
     <div class="countdown" id="countdown"></div>
 
     <!-- 결과 팝업 -->
     <div class="result-overlay" id="resultOverlay">
-            <div class="result-popup">
-                <!-- 카드뉴스 컨테이너 -->
-                <div class="result-carousel" id="resultCarousel">
-                    <!-- 페이지 1: 당첨 결과 -->
-                    <div class="result-page active" id="winnerPage">
-                        <!--<div class="result-icon" id="resultIcon">☕</div>-->
-                        <div class="result-title" id="resultTitle">커피 당첨!</div>
-                        
-                        <!-- 단일 당첨자 -->
-                        <div class="single-winner" id="singleWinner">
-                            <div class="result-character" id="resultCharacter"></div>
-                            <div class="result-name" id="resultName">플레이어명</div>
-                            <div class="result-subtitle" id="resultSubtitle">커피 한 잔 부탁드려요! ☕</div>
-                        </div>
-                        
-                        <!-- 복수 당첨자 -->
-                        <div class="multiple-winners" id="multipleWinners" style="display: none;">
-                            <div class="winners-grid" id="winnersGrid"></div>
-                            <div class="result-subtitle">커피 한 잔씩 부탁드려요! ☕</div>
-                        </div>
+        <div class="result-popup">
+            <div class="result-carousel" id="resultCarousel">
+                <!-- 페이지 1: 당첨 결과 -->
+                <div class="result-page active" id="winnerPage">
+                    <div class="result-title" id="resultTitle">커피 당첨!</div>
+
+                    <div class="single-winner" id="singleWinner">
+                        <div class="result-character" id="resultCharacter"></div>
+                        <div class="result-name" id="resultName">플레이어명</div>
+                        <div class="result-subtitle" id="resultSubtitle">커피 한 잔 부탁드려요!</div>
                     </div>
-                    
-                    <!-- 페이지 2: 전체 순위 -->
-                    <div class="result-page" id="rankingPage">         
-                        <div class="result-title">최종 순위 (스크롤)</div>
-                        <div class="final-rankings" id="finalRankings"></div>
+
+                    <div class="multiple-winners" id="multipleWinners" style="display: none;">
+                        <div class="winners-grid" id="winnersGrid"></div>
+                        <div class="result-subtitle">커피 한 잔씩 부탁드려요!</div>
                     </div>
                 </div>
-                
-                <!-- 페이지 인디케이터 -->
-                <div class="page-indicators">
-                    <span class="indicator active" data-page="0"></span>
-                    <span class="indicator" data-page="1"></span>
-                </div>
-                
-                <!-- 네비게이션 버튼 -->
-                <div class="carousel-nav">
-                    <button class="nav-btn prev-btn" id="prevBtn">‹</button>
-                    <button class="nav-btn next-btn" id="nextBtn">›</button>
-                </div>
-                
-                <div class="result-buttons">
-                    <button class="result-btn" onclick="resetGame()">🔄 다시하기</button>
+
+                <!-- 페이지 2: 전체 순위 -->
+                <div class="result-page" id="rankingPage">
+                    <div class="result-title">최종 순위</div>
+                    <div class="final-rankings" id="finalRankings"></div>
                 </div>
             </div>
+
+            <div class="page-indicators">
+                <span class="indicator active" data-page="0"></span>
+                <span class="indicator" data-page="1"></span>
+            </div>
+
+            <div class="carousel-nav">
+                <button type="button" class="nav-btn prev-btn" id="prevBtn" aria-label="이전">‹</button>
+                <button type="button" class="nav-btn next-btn" id="nextBtn" aria-label="다음">›</button>
+            </div>
+
+            <div class="result-buttons">
+                <button type="button" class="result-btn share-btn" id="shareResultBtn" onclick="shareGameResult()">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                    </svg>
+                    <span>결과 공유</span>
+                </button>
+                <button type="button" class="result-btn" onclick="resetGame()">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+                    </svg>
+                    <span>다시하기</span>
+                </button>
+            </div>
+            <button type="button" class="result-gb-link" onclick="showGuestbookFromResult()">
+                방명록에 당첨 후기 남기기 →
+            </button>
         </div>
+    </div>
+
+    <!-- 결과 이미지 공유 모달 -->
+    <div class="modal-overlay" id="shareImageModal">
+        <div class="modal-content share-image-modal-content">
+            <div class="modal-header">
+                <h2>결과 이미지 공유</h2>
+                <button type="button" class="modal-close" onclick="closeShareImageModal()" aria-label="닫기">&times;</button>
+            </div>
+            <div class="modal-body share-image-body">
+                <div class="share-preview-frame">
+                    <img id="sharePreviewImg" alt="커피런 레이스 결과 이미지">
+                </div>
+                <div class="share-image-actions">
+                    <button type="button" class="share-act-btn share-act-native" id="shareNativeBtn" onclick="nativeShareResultImage()">공유하기</button>
+                    <button type="button" class="share-act-btn share-act-copy" id="shareCopyBtn" onclick="copyResultImage()">이미지 복사</button>
+                    <button type="button" class="share-act-btn share-act-save" id="shareSaveBtn" onclick="downloadResultImage()">이미지 저장</button>
+                </div>
+                <div class="share-image-status" id="shareImageStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모바일 PC 권장 배너 -->
+    <div class="mobile-pc-banner" id="mobilePcBanner">
+        <div class="banner-content">
+            <span class="banner-message">더 즐거운 게임을 위해 PC 환경을 권장합니다</span>
+            <button type="button" class="banner-close" onclick="closeMobileBanner()" aria-label="배너 닫기">&times;</button>
+        </div>
+    </div>
 
     <script src="config.js"></script>
     <script src="player.js"></script>
     <script src="event-system.js"></script>
     <script src="race-renderer.js"></script>
     <script src="game-controller.js"></script>
+    <script src="guestbook.js"></script>
     <script src="main.js"></script>
-
-    <div class="footer-copyright">
-    Copyright © 2025. <a href="https://github.com/drkim-dev" target="_blank" style="text-decoration: underline;">drkim</a> 
-    <span>개인용 및 사내용으로 자유롭게 사용할 수 있으나, 상업적 목적의 이용 및 복제는 금지됩니다.</span>
-</div>
 </body>
-<div class="mobile-pc-banner" id="mobilePcBanner">
-    <div class="banner-content">
-        <div class="banner-text">
-            <span class="banner-icon">🖥️</span>
-            <span class="banner-message">더 즐거운 게임을 위해 PC 환경을 권장합니다</span>
-        </div>
-        <button class="banner-close" onclick="closeMobileBanner()" aria-label="배너 닫기">
-            <span>&times;</span>
-        </button>
-    </div>
-</div>
 </html>

@@ -3,6 +3,15 @@
 class RaceRenderer {
     constructor() {
         this.trackPath = null;
+        this.rankingNodes = new Map();
+        this.resultAnimations = [];
+    }
+
+    destroyResultAnimations() {
+        this.resultAnimations.forEach(anim => {
+            try { anim.destroy(); } catch (e) {}
+        });
+        this.resultAnimations = [];
     }
 
     // 기존 함수들은 그대로 유지...
@@ -126,6 +135,11 @@ class RaceRenderer {
         const pathHeight = rect.height - (pathMargin * 2);
         const perimeter = (pathWidth + pathHeight) * 2;
         
+        const isMobile = window.innerWidth <= 768;
+        const minDim = Math.min(window.innerWidth, window.innerHeight);
+        // PC와 아이패드 사이 적정 크기 (80px 기준, 좁은 모바일만 56~80px 보정)
+        const vehicleSize = Math.round(Math.max(56, Math.min(80, minDim * 0.105)));
+
         this.trackPath = {
             width: pathWidth,
             height: pathHeight,
@@ -135,7 +149,9 @@ class RaceRenderer {
             topRatio: pathWidth / perimeter,
             rightRatio: pathHeight / perimeter,
             bottomRatio: pathWidth / perimeter,
-            leftRatio: pathHeight / perimeter
+            leftRatio: pathHeight / perimeter,
+            vehicleSize: vehicleSize,
+            isMobile: isMobile
         };
         
         return this.trackPath;
@@ -158,6 +174,7 @@ class RaceRenderer {
         
         raceTrack.innerHTML = '';
         
+        this.rankingNodes.clear();
         this.setupTrackElements(raceTrack);
         this.calculateTrackPath();
         this.drawDebugPath();
@@ -165,6 +182,7 @@ class RaceRenderer {
         players.forEach(player => {
             this.createPlayerElements(raceTrack, player);
         });
+        this.initRankingNodes(players);
     }
 
     setupTrackElements(raceTrack) {
@@ -175,26 +193,44 @@ class RaceRenderer {
         const centerField = document.createElement('div');
         centerField.className = 'track-inner';
         raceTrack.appendChild(centerField);
+
+        const finishGate = document.createElement('div');
+        finishGate.className = 'start-finish-gate';
+        raceTrack.appendChild(finishGate);
         
         const debugPath = document.createElement('div');
         debugPath.className = 'debug-path';
         debugPath.id = 'debugPath';
         raceTrack.appendChild(debugPath);
         
+        const centerStage = document.createElement('div');
+        centerStage.className = 'center-stage';
+
+        const trackEventNotification = document.createElement('div');
+        trackEventNotification.className = 'event-notification';
+        trackEventNotification.id = 'trackEventNotification';
+        centerStage.appendChild(trackEventNotification);
+
         const centerRankings = document.createElement('div');
         centerRankings.className = 'center-rankings';
         centerRankings.id = 'centerRankings';
+        centerRankings.style.opacity = '0';
+        centerRankings.style.transition = 'opacity 0.25s ease';
         centerRankings.innerHTML = `
-            <h3>🏆 실시간 순위</h3>
-            <div id="centerRankingList"></div>
+            <div class="clipboard-clip" aria-hidden="true"></div>
+            <div class="clipboard-paper">
+                <div class="rankings-head">
+                    <h3>실시간 기록표</h3>
+                </div>
+                <div id="centerRankingList"></div>
+            </div>
         `;
-        raceTrack.appendChild(centerRankings);
+        centerStage.appendChild(centerRankings);
+        raceTrack.appendChild(centerStage);
     }
 
     createPlayerElements(raceTrack, player) {
-        const isMobile = window.innerWidth <= 768;
-        const vehicleSizeRatio = isMobile ? 0.16 : CONFIG.TRACK.VEHICLE_SIZE_RATIO;
-        const vehicleSize = Math.min(window.innerWidth, window.innerHeight) * vehicleSizeRatio;
+        const vehicleSize = this.trackPath.vehicleSize;
         
         const vehicle = document.createElement('div');
         vehicle.className = 'vehicle lottie-container moving';
@@ -212,19 +248,43 @@ class RaceRenderer {
         player.nameElement = playerName;
         
         this.loadLottieAnimation(player);
-        
-        const startPos = player.getPosition(this.trackPath);
-        
-        const offsetY = vehicleSize * 0.35;
-        
-        vehicle.style.left = (startPos.x - vehicleSize/2) + 'px';
-        vehicle.style.top = (startPos.y - vehicleSize/2 - offsetY) + 'px';
-        
-        const centerDot = document.createElement('div');
-        player.centerDot = centerDot;
-        
-        playerName.style.left = (startPos.x - vehicleSize/2) + 'px';
-        playerName.style.top = (startPos.y + vehicleSize/2 + 5) + 'px';
+        player.updateVisual(this.trackPath);
+    }
+
+    initRankingNodes(players) {
+        const centerRankingList = document.getElementById('centerRankingList');
+        if (!centerRankingList) return;
+
+        centerRankingList.innerHTML = '';
+        this.rankingNodes.clear();
+
+        players.forEach((player, index) => {
+            const rankItem = document.createElement('div');
+            rankItem.className = 'ranking-item';
+
+            const rankNumber = document.createElement('span');
+            rankNumber.className = 'rank-number';
+            rankNumber.textContent = index + 1;
+
+            const rankName = document.createElement('span');
+            rankName.className = 'rank-name';
+            rankName.textContent = player.name;
+
+            const rankProgress = document.createElement('span');
+            rankProgress.className = 'rank-progress';
+            rankProgress.textContent = '0%';
+
+            rankItem.appendChild(rankNumber);
+            rankItem.appendChild(rankName);
+            rankItem.appendChild(rankProgress);
+            centerRankingList.appendChild(rankItem);
+
+            this.rankingNodes.set(player, {
+                item: rankItem,
+                num: rankNumber,
+                progress: rankProgress
+            });
+        });
     }
 
     updateProgress(percentage) {
@@ -234,107 +294,79 @@ class RaceRenderer {
         }
     }
 
-    updateTimeDisplay(timeLeft) {
+    setOvertimeUI(active) {
+        const timeBox = document.querySelector('.time-display');
+        const timeLabel = document.querySelector('.time-display .time-label');
+        const progressFill = document.getElementById('progressFill');
+        if (timeBox) timeBox.classList.toggle('overtime', active);
+        if (timeLabel) timeLabel.textContent = active ? '추가 연장' : '남은 시간';
+        if (progressFill) progressFill.classList.toggle('overtime', active);
+    }
+
+    updateTimeDisplay(timeLeft, isOvertime = false, overtimeSec = 0) {
         const timeDisplay = document.getElementById('timeLeft');
-        if (timeDisplay) {
-            timeDisplay.textContent = timeLeft.toFixed(1) + 's';
-            
-            if (timeLeft <= 10) {
-                timeDisplay.style.color = '#ff4757';
-            } else if (timeLeft <= 20) {
-                timeDisplay.style.color = '#ffa502';
-            } else {
-                timeDisplay.style.color = '#feca57';
-            }
+        if (!timeDisplay) return;
+
+        if (isOvertime) {
+            timeDisplay.textContent = `+${overtimeSec.toFixed(1)}s`;
+            timeDisplay.style.color = '#FFE135';
+            return;
+        }
+
+        timeDisplay.textContent = timeLeft.toFixed(1) + 's';
+        if (timeLeft <= 5) {
+            timeDisplay.style.color = '#FF6B78';
+        } else if (timeLeft <= 10) {
+            timeDisplay.style.color = '#FFA800';
+        } else {
+            timeDisplay.style.color = '#FFE135';
         }
     }
 
 // race-renderer.js - updateRankings() 함수 수정
 
         updateRankings(players) {
+            const centerRankings = document.getElementById('centerRankings');
+            if (centerRankings && centerRankings.style.opacity === '0') {
+                centerRankings.style.opacity = '1';
+            }
             const centerRankingList = document.getElementById('centerRankingList');
             if (!centerRankingList) return;
-            
-            // 🎯 progress 기준으로 정렬 (실제 순위)
+
+            if (this.rankingNodes.size !== players.length) {
+                this.initRankingNodes(players);
+            }
+
             const sortedPlayers = [...players].sort((a, b) => {
-                if (a.finished && b.finished) {
-                    return a.finishTime - b.finishTime;
-                }
+                if (a.finished && b.finished) return a.finishTime - b.finishTime;
                 if (a.finished) return -1;
                 if (b.finished) return 1;
                 return b.progress - a.progress;
             });
-            
-            centerRankingList.innerHTML = '';
-            
+
             sortedPlayers.forEach((player, index) => {
-                const rankItem = document.createElement('div');
-                rankItem.className = 'ranking-item';
-                
-                //  스킬 상태별 시각 효과 추가
-                if (player.allowOverlap && !player.finished) {
-                    if (player.boosted) {
-                        rankItem.classList.add('player-boosted'); // 금색 효과
-                    } else if (player.stunned) {
-                        rankItem.classList.add('player-stunned'); // 빨간색 효과
-                    }
+                const node = this.rankingNodes.get(player);
+                if (!node) return;
+
+                // 순서가 달라진 경우에만 DOM 위치 이동 (파괴/재생성 0회)
+                if (centerRankingList.children[index] !== node.item) {
+                    centerRankingList.insertBefore(node.item, centerRankingList.children[index] || null);
                 }
-                
-                const rankNumber = document.createElement('span');
-                rankNumber.className = 'rank-number';
-                rankNumber.textContent = index + 1;
-                
-                // 순위별 클래스 추가
-                if (index === 0) rankNumber.classList.add('rank-1');
-                else if (index === 1) rankNumber.classList.add('rank-2');
-                else if (index === 2) rankNumber.classList.add('rank-3');
-                else if (index === 3) rankNumber.classList.add('rank-4');
-                else rankNumber.classList.add('rank-5');
-                
-                const rankName = document.createElement('span');
-                rankName.textContent = player.name;
-                rankName.style.cssText = `
-                    font-weight: bold;
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                    white-space: nowrap;
-                    color: white;
-                    font-size: 17px;
-                    flex: 1;
-                    margin-right: 40px;
-                `;
-                
-                const rankProgress = document.createElement('span');
-                rankProgress.textContent = player.finished ? '완주!' : Math.round(player.progress * 100) + '%';
-                rankProgress.style.cssText = `
-                    font-size: 15px;
-                    color: #feca57;
-                    font-weight: bold;
-                    flex-shrink: 0;
-                `;
-                
-                //  기존 이모티콘 코드 제거
-                // if (player.allowOverlap && !player.finished) {
-                //     const statusIcon = document.createElement('span');
-                //     if (player.boosted) {
-                //         statusIcon.textContent = '🚀';
-                //         statusIcon.title = '부스터 활성화';
-                //     } else if (player.stunned) {
-                //         statusIcon.textContent = '💥';
-                //         statusIcon.title = '스턴 상태';
-                //     }
-                //     statusIcon.style.cssText = `
-                //         margin-left: 5px;
-                //         font-size: 12px;
-                //     `;
-                //     rankProgress.appendChild(statusIcon);
-                // }
-                
-                rankItem.appendChild(rankNumber);
-                rankItem.appendChild(rankName);
-                rankItem.appendChild(rankProgress);
-                
-                centerRankingList.appendChild(rankItem);
+
+                const rankClass = index < 4 ? `rank-${index + 1}` : 'rank-5';
+                node.num.className = `rank-number ${rankClass}`;
+                node.num.textContent = index + 1;
+
+                const pctNum = player.finished ? 100 : Math.min(100, Math.max(0, Math.round(player.progress * 100)));
+                const pctText = player.finished ? '완주' : `${pctNum}%`;
+                if (node.progress.textContent !== pctText) {
+                    node.progress.textContent = pctText;
+                }
+
+                node.item.classList.toggle('player-boosted', !player.finished && player.boosted);
+                node.item.classList.toggle('player-stunned', !player.finished && player.stunned);
+                node.item.classList.toggle('player-swapping', !player.finished && player.swapping);
+                node.item.classList.toggle('player-finished', player.finished);
             });
         }
 
@@ -351,7 +383,7 @@ class RaceRenderer {
             multipleWinners.style.display = 'none';
             
             const winner = winners[0];
-            resultTitle.textContent = `🎯 ${winner.rank} 당첨!`;
+            resultTitle.textContent = `${winner.rank} 당첨!`;
             
             const resultCharacter = document.getElementById('resultCharacter');
             this.loadResultCharacter(resultCharacter, winner.player);
@@ -360,12 +392,12 @@ class RaceRenderer {
             const resultSubtitle = document.getElementById('resultSubtitle');
             
             resultName.textContent = `${winner.player.name}님`;
-            resultSubtitle.textContent = "커피 한 잔 부탁드려요! ☕";
+            resultSubtitle.textContent = "커피 한 잔 부탁드려요!";
         } else {
             singleWinner.style.display = 'none';
             multipleWinners.style.display = 'block';
             
-            resultTitle.textContent = `☕ 당첨자들! ☕`;
+            resultTitle.textContent = `커피 당첨자!`;
             
             const winnersGrid = document.getElementById('winnersGrid');
             winnersGrid.innerHTML = '';
@@ -466,48 +498,17 @@ class RaceRenderer {
                 const winnerInfo = winners.find(w => w.player === player);
                 const badge = document.createElement('div');
                 badge.className = 'winner-badge';
-                badge.innerHTML = `☕ 당첨`;
+                badge.textContent = '당첨';
                 rankItem.appendChild(badge);
             }
             
             finalRankings.appendChild(rankItem);
         });
     }
-    // race-renderer.js에 추가할 함수
-    createFinishLineTiles(players) {
-        // 기존 결승선 제거
-        const existingFinishLine = document.querySelector('.finish-line');
-        if (existingFinishLine) {
-            existingFinishLine.remove();
-        }
-        
-        // 각 플레이어의 시작 위치 계산
-        players.forEach((player, index) => {
-            const startPos = player.getPosition(this.trackPath);
-            
-            // 해당 위치에 체크무늬 타일 생성
-            const finishTile = document.createElement('div');
-            finishTile.className = 'finish-line-tile';
-            finishTile.style.cssText = `
-                position: absolute;
-                left: ${startPos.x - 15}px;
-                top: ${startPos.y - 15}px;
-                width: 30px;
-                height: 30px;
-                background-image: 
-                    linear-gradient(45deg, #000 25%, transparent 25%),
-                    linear-gradient(-45deg, #000 25%, transparent 25%),
-                    linear-gradient(45deg, transparent 75%, #000 75%),
-                    linear-gradient(-45deg, transparent 75%, #000 75%);
-                background-size: 10px 10px;
-                background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
-                background-color: #fff;
-                z-index: 50;
-                border-radius: 3px;
-            `;
-            
-            document.getElementById('raceTrack').appendChild(finishTile);
-        });
+    // 결승선은 .start-finish-gate로 깔끔하게 통합 표시 (개별 타일 중복 제거)
+    createFinishLineTiles() {
+        const existing = document.querySelectorAll('.finish-line-tile');
+        existing.forEach(el => el.remove());
     }
 
 
@@ -570,6 +571,7 @@ class RaceRenderer {
                 autoplay: true,
                 path: player.lottieFile
             });
+            this.resultAnimations.push(resultAnimation);
             
             resultAnimation.addEventListener('config_ready', () => {
                 resultAnimation.setSpeed(0.8);
@@ -593,28 +595,34 @@ class RaceRenderer {
     }
 
     createConfetti() {
+        const colors = ['#FFE135', '#FF6B78', '#43E97B', '#4DABF7', '#FF8A2B', '#A855F7'];
         const confetti = document.createElement('div');
+        const size = 8 + Math.random() * 7;
+        const color = colors[Math.floor(Math.random() * colors.length)];
         confetti.style.cssText = `
             position: fixed;
             left: ${Math.random() * 100}vw;
-            top: -20px;
-            font-size: ${15 + Math.random() * 10}px;
+            top: -16px;
+            width: ${size}px;
+            height: ${size * 0.65}px;
+            background: ${color};
+            border: 1.5px solid #142557;
+            border-radius: 3px;
             z-index: 10000;
             pointer-events: none;
         `;
-        confetti.textContent = ['🎉', '🎊', '⭐', '💫', '✨', '🏆', '☕'][Math.floor(Math.random() * 7)];
         
         document.body.appendChild(confetti);
         
         confetti.animate([
-            { transform: 'translateY(-20px)', opacity: 1 },
-            { transform: `translateY(100vh) translateX(${(Math.random() - 0.5) * 200}px)`, opacity: 0 }
+            { transform: 'translateY(-16px) rotate(0deg)', opacity: 1 },
+            { transform: `translateY(100vh) translateX(${(Math.random() - 0.5) * 200}px) rotate(${360 + Math.random() * 360}deg)`, opacity: 0 }
         ], {
-            duration: 3000 + Math.random() * 2000,
+            duration: 2400 + Math.random() * 1600,
             easing: 'ease-out'
         });
         
-        setTimeout(() => confetti.remove(), 5000);
+        setTimeout(() => confetti.remove(), 4200);
     }
 
     showCountdown(number) {

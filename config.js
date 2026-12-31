@@ -16,7 +16,7 @@ const BASE_CONFIG = {
             catchupStrength: 1.5,      // 캐치업 강도 1.5배
             overtakeCooldown: 1000,    // 추월 쿨다운 1초
             overtakeDistance: 0.05,    // 추월 목표 거리 5%
-            showEffects: false         // 알림/파티클 제거
+            showEffects: false         // 20초 모드는 알림 숨김 (40초/60초부터 표시)
         },
         40: {
             name: "표준 게임", 
@@ -74,13 +74,18 @@ const BASE_CONFIG = {
     
     LOTTIE_FILES: [
         'animations/camel2.json',
-        'animations/run2.json', 
+        'animations/run2.json',
         'animations/dog1.json',
         'animations/superman1.json',
         'animations/bycicle1.json',
         'animations/bike1.json',
         'animations/circle1.json',
-        'animations/imposter.json'
+        'animations/imposter.json',
+        'animations/animal1.json',
+        'animations/camel1.json',
+        'animations/run1.json',
+        'animations/run3.json',
+        'animations/run4.json'
     ],
     
     SKILL_SYSTEM: {
@@ -98,7 +103,10 @@ const BASE_CONFIG = {
         SHOW_SKILL_LOGS: false,
         SHOW_PROGRESS_LOGS: false,
         SHOW_OVERLAP_PREVENTION: false,
-    }
+    },
+
+    // Google Apps Script 웹 앱 URL (배포 후 여기에 붙여넣으면 구글 시트 방명록 자동 연동)
+    GUESTBOOK_API_URL: 'https://script.google.com/macros/s/AKfycby-_hOqfPfwWLhbglDGsCFjcHcRmhe_RiCPtWwYnYd41ycvbjbiLnxrMKEmZ7brClLi7Q/exec'
 };
 
 // 동적 CONFIG 생성 함수

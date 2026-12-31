@@ -18,6 +18,42 @@ window.resetGame = function() {
     }
 };
 
+window.shareGameResult = function() {
+    if (gameController) {
+        gameController.shareResult();
+    }
+};
+
+window.nativeShareResultImage = function() {
+    if (gameController) {
+        gameController.nativeShareResultImage();
+    }
+};
+
+window.copyResultImage = function() {
+    if (gameController) {
+        gameController.copyResultImage();
+    }
+};
+
+window.downloadResultImage = function() {
+    if (gameController) {
+        gameController.downloadResultImage();
+    }
+};
+
+window.closeShareImageModal = function() {
+    if (gameController) {
+        gameController.closeShareImageModal();
+    }
+};
+
+window.closeCharacterPicker = function() {
+    if (gameController) {
+        gameController.closeCharacterPicker();
+    }
+};
+
 /// main.js에 추가할 함수들
 
 // 모달 열기 함수들 (게임규칙, 스킬정보)
@@ -27,6 +63,44 @@ function showGameRules() {
 
 function showSkillGuide() {
     openModal('skillModal');
+}
+
+function showNoticeModal() {
+    openModal('noticeModal');
+}
+
+function switchLobbyTab(tab) {
+    document.querySelectorAll('.lobby-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    const gamePane = document.getElementById('lobbyGamePane');
+    const gbPane = document.getElementById('lobbyGuestbookPane');
+    if (gamePane) gamePane.classList.toggle('active', tab === 'game');
+    if (gbPane) gbPane.classList.toggle('active', tab === 'guestbook');
+
+    if (tab === 'guestbook' && window.guestbookManager) {
+        window.guestbookManager.renderCurrentPage();
+        window.guestbookManager.loadEntries(true);
+    }
+}
+
+function showGuestbook(focusInput = false) {
+    if (window.guestbookManager) {
+        window.guestbookManager.open(focusInput);
+    }
+}
+
+function showGuestbookFromResult() {
+    const winnerName = document.getElementById('resultName')?.textContent?.trim();
+    const hint = winnerName
+        ? `예: ${winnerName} 커피 잘 마시겠습니다!`
+        : '오늘의 커피 당첨 후기를 남겨보세요!';
+    if (gameController) {
+        gameController.resetGame();
+    }
+    if (window.guestbookManager) {
+        window.guestbookManager.open(true, hint);
+    }
 }
 
 //  기타 등수 선택 모달
@@ -79,6 +153,9 @@ function closeModal(modalId) {
 // ESC 키로 모달 닫기
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
+        if (gameController && document.getElementById('characterPickerModal')?.classList.contains('show')) {
+            gameController.closeCharacterPicker();
+        }
         const openModals = document.querySelectorAll('.modal-overlay.show');
         openModals.forEach(modal => {
             modal.classList.remove('show');
@@ -90,6 +167,10 @@ document.addEventListener('keydown', function(e) {
 // 모달 배경 클릭시 닫기
 document.addEventListener('click', function(e) {
     if (e.target.classList.contains('modal-overlay')) {
+        if (e.target.id === 'characterPickerModal' && gameController) {
+            gameController.closeCharacterPicker();
+            return;
+        }
         e.target.classList.remove('show');
         document.body.style.overflow = 'auto';
     }
